@@ -10,3 +10,5 @@ configMapGenerator:
     namespace: astronomer
     files:
       - values.yaml
+generatorOptions:
+  disableNameSuffixHash: false

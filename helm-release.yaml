@@ -1,0 +1,29 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: astronomer
+  namespace: astronomer
+spec:
+  interval: 10m
+
+  releaseName: astronomer
+  targetNamespace: astronomer
+  storageNamespace: astronomer
+
+  chart:
+    spec:
+      chart: astronomer
+      version: 2.2.1
+      sourceRef:
+        kind: HelmRepository
+        name: astronomer
+        namespace: flux-system
+      interval: 10m
+
+  valuesFrom:
+    - kind: ConfigMap
+      name: astronomer-values
+      valuesKey: values.yaml
+
+  install:
+    createNamespace: true

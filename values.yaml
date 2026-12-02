@@ -1,0 +1,11 @@
+###########################################
+### Astronomer global configuration for EKS
+###########################################
+global:
+  # Installation mode for the control plane
+  plane:
+    mode: unified
+
+  # Base domain for all control plane subdomains exposed through ingress
+  baseDomain: astro.demo.com
+
